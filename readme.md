@@ -21,8 +21,6 @@
 
 AutoTyper Pro goes far beyond basic copy-paste. It reads the **HTML formatting directly from your clipboard** (copied from Word, Google Docs, etc.) and **simulates real keystrokes** — including `Ctrl+B`, `Ctrl+I`, headings, lists, and tables — to reproduce your document exactly in the destination app.
 
-> 💡 **Pair it with [subhan.tech](https://subhan.tech) to humanize AI-generated text first, then AutoTyper will type it out naturally — completely bypassing AI detectors.**
-
 ---
 
 ## ⬇️ Download
@@ -84,12 +82,6 @@ python autotyper.py
 | **Device Mode** | `Computer` or `Phone` (phone adds 1.4× delay) |
 | **Loop / Repeat** | Type the same content multiple times automatically |
 
-### 🤖 Auto-Humanize Integration
-- Toggle **"Auto-Humanize"** to send your text through [subhan.tech](https://subhan.tech) before typing
-- Makes AI-written content undetectable to GPTZero and other AI detectors
-
----
-
 ## 🖥️ Interface
 
 ```
@@ -108,7 +100,7 @@ python autotyper.py
 │  Repeat Count:         [  1  ]          │
 │  Simulation Mode:      [Computer ▾]     │
 │                                         │
-│  [B] [I] [U]  🔁 Loop  🤖 Auto-Humanize│
+│  [B] [I] [U]  🔁 Loop                  │
 ├─────────────────────────────────────────┤
 │        [ ✅ Start Auto Typing ]         │
 │          [ ❌ Stop Typing ]             │

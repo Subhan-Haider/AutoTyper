@@ -9,6 +9,7 @@
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D6?logo=windows&logoColor=white)](https://github.com/Subhan-Haider/AutoTyper)
 [![License](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 [![Download](https://img.shields.io/badge/Download-EXE-brightgreen?logo=github)](https://github.com/Subhan-Haider/AutoTyper/actions/workflows/build.yml)
+[![Microsoft Store](https://img.shields.io/badge/Microsoft%20Store-Get%20It-0078D6?logo=microsoft&logoColor=white)](https://apps.microsoft.com/detail/9P7BBQK6ZN58?hl=en&gl=CA&ocid=pdpshare)
 
 [⬇️ Download EXE](#-download) • [🚀 Quick Start](#-quick-start) • [✨ Features](#-features) • [🐛 Troubleshooting](#-troubleshooting)
 
@@ -32,7 +33,15 @@ AutoTyper Pro goes far beyond basic copy-paste. It reads the **HTML formatting d
 3. Scroll down to **Artifacts** and download **`AutoTyper-Windows`**
 4. Unzip → run `AutoTyper.exe` — no Python needed!
 
-### Option B — Run from Source
+### Option B — Microsoft Store (Recommended)
+
+<a href="https://apps.microsoft.com/detail/9P7BBQK6ZN58?hl=en&gl=CA&ocid=pdpshare">
+  <img src="https://get.microsoft.com/images/en-us%20dark.svg" alt="Get it from Microsoft Store" width="200"/>
+</a>
+
+Install directly from the **Microsoft Store** — no setup required, auto-updates included!
+
+### Option C — Run from Source
 ```bash
 git clone https://github.com/Subhan-Haider/AutoTyper.git
 cd AutoTyper

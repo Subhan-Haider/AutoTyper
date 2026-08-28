@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="icon.png" alt="AutoTyper Logo" width="150" />
+
 # ⌨️ AutoTyper Pro
 
 **The ultimate keyboard simulation tool — types your rich text exactly as formatted, with human-like precision.**

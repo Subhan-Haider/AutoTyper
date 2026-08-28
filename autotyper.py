@@ -513,7 +513,6 @@ create_toggle(style_frame, "B", bold_var)
 create_toggle(style_frame, "I", italic_var)
 create_toggle(style_frame, "U", underline_var)
 create_toggle(style_frame, "🔁 Loop", loop_var)
-create_toggle(style_frame, "🤖 Auto-Humanize", humanize_var)
 
 # --- Action Layer ---
 footer = tk.Frame(root, bg=COLORS["window_bg"])
@@ -534,20 +533,12 @@ stop_btn.pack(pady=10)
 links_frame = tk.Frame(root, bg=COLORS["window_bg"])
 links_frame.pack(side="bottom", pady=(0, 20))
 
-subhan_link = tk.Label(links_frame, text="💡 Need to bypass AI detectors? Humanize text at subhan.tech", 
-                       bg=COLORS["window_bg"], fg=COLORS["accent"], font=FONTS["caption"], cursor="hand2")
-subhan_link.pack()
-
 github_link = tk.Label(links_frame, text="⭐ Visit my GitHub: github.com/Subhan-Haider", 
                         bg=COLORS["window_bg"], fg=COLORS["accent"], font=FONTS["caption"], cursor="hand2")
 github_link.pack(pady=(5, 0))
 
 def _on_enter(e, widget): widget.config(fg=COLORS["accent_hover"])
 def _on_leave(e, widget): widget.config(fg=COLORS["accent"])
-
-subhan_link.bind("<Enter>", lambda e: _on_enter(e, subhan_link))
-subhan_link.bind("<Leave>", lambda e: _on_leave(e, subhan_link))
-subhan_link.bind("<Button-1>", lambda e: webbrowser.open("https://subhan.tech"))
 
 github_link.bind("<Enter>", lambda e: _on_enter(e, github_link))
 github_link.bind("<Leave>", lambda e: _on_leave(e, github_link))

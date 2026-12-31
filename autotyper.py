@@ -395,8 +395,8 @@ root.title("Ghost AutoTyper")
 
 # Set Window Icon
 try:
-    icon_path_png = resource_path("icon.png")
-    icon_path_ico = resource_path("icon.ico")
+    icon_path_png = resource_path("Assets/Ghost-v2.png")
+    icon_path_ico = resource_path("Assets/Ghost-v2.ico")
     
     if os.path.exists(icon_path_png):
         icon_img = tk.PhotoImage(file=icon_path_png)

@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="icon.png" alt="AutoTyper Logo" width="150" />
+<img src="Assets/Ghost-v2.png" alt="AutoTyper Logo" width="150" />
 
 # ⌨️ AutoTyper Pro
 

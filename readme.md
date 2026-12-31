@@ -2,6 +2,7 @@
   <img src="Assets/Ghost-v2.png" width="88" alt="">
   <h1>Ghost AutoTyper</h1>
   <p>Prepare text once. Type it into a Windows app at your own pace.</p>
+  <p><a href="https://youtu.be/EkOeYhEI8e4"><strong>▶ Watch the 22-second demo on YouTube</strong></a></p>
   <p><a href="#build-and-run">Build and run</a> &nbsp; · &nbsp; <a href="#first-run">First run</a> &nbsp; · &nbsp; <a href="#typing-settings">Typing settings</a> &nbsp; · &nbsp; <a href="#troubleshooting">Troubleshooting</a></p>
   <img src="Assets/editor.png" width="530" alt="Ghost AutoTyper editor with a sample project update, 120 WPM, 100% accuracy, and an estimated duration of 18 seconds">
   <p><kbd>Ctrl</kbd> + <kbd>Alt</kbd> + <kbd>S</kbd> to start in the destination window &nbsp; · &nbsp; <kbd>Esc</kbd> to stop</p>

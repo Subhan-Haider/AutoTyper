@@ -30,12 +30,9 @@ else:
 
 from bs4 import BeautifulSoup, NavigableString
 import re
-import webbrowser
-import requests
-
 keyboard = Controller()
 typingActive = False
-loopTyping = False
+
 
 # --- Styles and Colors ---
 # --- 🎨 Premium Design System ---
@@ -46,16 +43,9 @@ COLORS = {
     "fg_secondary": "#6B7280", # Muted gray
     "accent": "#4F46E5",       # Indigo primary
     "accent_hover": "#4338CA", # Darker indigo
-    "success": "#10B981",      # Emerald Green
-    "success_hover": "#059669",
-    "danger": "#EF4444",       # Modern red
-    "danger_hover": "#DC2626",
-    "border": "#E5E7EB",       # Subtle borders
-    "input_focus": "#818CF8"   # Light indigo for focus
 }
 
 FONTS = {
-    "title": ("Segoe UI", 20, "bold"),
     "h2": ("Segoe UI", 12, "bold"),
     "body": ("Segoe UI", 10),
     "caption": ("Segoe UI", 9),
@@ -106,26 +96,6 @@ def clean_html(html_content):
     html_body = re.sub(r"<!?\[if !.*?\]>", "", html_body)
     html_body = re.sub(r"mso-.*?:\s*.*?(;|$)", "", html_body) # Specific MS Word style junk
     return html_body
-
-def humanize_text_api(text_content):
-    """Send text or cleaned HTML to subhan.tech API to make it undetectable."""
-    url = "https://www.subhan.tech/api/humanize"
-    payload = {
-        "inputTextBox": text_content,
-        "rangeSlider": 0.9,
-        "aiContentDetectorDropdown": "GPTZero.me",
-        "apiKey": "",
-        "mode": "natural"
-    }
-    try:
-        response = requests.post(url, json=payload, timeout=25)
-        response.raise_for_status()
-        data = response.json()
-        if "paraphrased_text" in data:
-            return data["paraphrased_text"]
-    except Exception as e:
-        print(f"Humanize API error: {e}")
-    return text_content
 
 def parse_html_formatting(html_body):
     """
@@ -347,17 +317,12 @@ def type_segments(segments, wpm, accuracy, device):
 # --- GUI Logic ---
 
 def start_typing():
-    global typingActive, loopTyping
+    global typingActive
     
     html = get_clipboard_html()
     if html:
         try:
             html = clean_html(html)
-            if humanize_var.get():
-                status_var.set("Status: Humanizing rich text...")
-                root.update()
-                html = humanize_text_api(html)
-                
             segments = parse_html_formatting(html)
             status_var.set("Status: Advanced Rich Text detected!")
         except Exception as e:
@@ -374,11 +339,6 @@ def start_typing():
         if not txt:
             messagebox.showwarning("Empty", "No formatted content in clipboard or text in box.")
             return
-            
-        if humanize_var.get():
-            status_var.set("Status: Humanizing text...")
-            root.update()
-            txt = humanize_text_api(txt)
             
         fmt = {"bold": bold_var.get(), "italic": italic_var.get(), "underline": underline_var.get(), "size": None, "heading": None}
         segments = [{"type": "text", "content": txt, "format": fmt}]
@@ -447,34 +407,19 @@ try:
 except Exception as e:
     print(f"Icon load error: {e}")
 
-root.geometry("560x780")
 root.configure(bg=COLORS["window_bg"])
+main_card = tk.Frame(root, bg=COLORS["card_bg"])
+main_card.pack(fill="both", expand=True, padx=16, pady=(16, 0))
 
-# --- Header Layer ---
-header_frame = tk.Frame(root, bg=COLORS["window_bg"])
-header_frame.pack(fill="x", pady=(30, 10))
+tk.Label(main_card, text="Text", bg=COLORS["card_bg"], fg=COLORS["fg_text"],
+         font=FONTS["h2"]).pack(anchor="w", padx=20, pady=(14, 0))
+tk.Label(main_card, text="Formatted clipboard text takes priority over text entered below.",
+         bg=COLORS["card_bg"], fg=COLORS["fg_secondary"],
+         font=FONTS["caption"]).pack(anchor="w", padx=20)
 
-tk.Label(header_frame, text="Ghost AutoTyper", bg=COLORS["window_bg"], fg=COLORS["accent"], font=FONTS["title"]).pack()
-status_pill = tk.Frame(root, bg=COLORS["card_bg"], bd=0, highlightthickness=0)
-status_pill.pack(pady=5)
-
-status_var = tk.StringVar(value="Ready to detect clipboard...")
-tk.Label(status_pill, textvariable=status_var, bg=COLORS["card_bg"], fg=COLORS["fg_secondary"], font=FONTS["caption"], padx=15, pady=4).pack()
-
-# --- Main Card ---
-main_card = tk.Frame(root, bg=COLORS["card_bg"], bd=0, highlightthickness=0)
-main_card.pack(fill="both", expand=True, padx=30, pady=20)
-
-# Instruction Section
-tk.Label(main_card, text="⌨️ TEXT SOURCE", bg=COLORS["card_bg"], fg=COLORS["fg_secondary"], font=FONTS["h2"]).pack(anchor="w", padx=20, pady=(20, 5))
-tk.Label(main_card, text="Copy from Word/Docs to auto-detect formatting.", bg=COLORS["card_bg"], fg=COLORS["fg_secondary"], font=FONTS["caption"]).pack(anchor="w", padx=20)
-
-text_box = tk.Text(main_card, height=3, bg=COLORS["window_bg"], fg=COLORS["fg_text"], borderwidth=0, font=FONTS["mono"], padx=10, pady=10)
-text_box.pack(fill="x", padx=20, pady=10)
-text_box.insert("1.0", "Or type manual text here...")
-
-# Settings Section
-tk.Label(main_card, text="⏱️ CONFIGURATION", bg=COLORS["card_bg"], fg=COLORS["fg_secondary"], font=FONTS["h2"]).pack(anchor="w", padx=20, pady=(15, 5))
+text_box = tk.Text(main_card, width=52, height=6, wrap="word", bg=COLORS["window_bg"],
+                   fg=COLORS["fg_text"], borderwidth=0, font=FONTS["mono"], padx=10, pady=10)
+text_box.pack(fill="both", expand=True, padx=20, pady=12)
 
 def add_setting_row(parent, label, default_val):
     row = tk.Frame(parent, bg=COLORS["card_bg"])
@@ -485,17 +430,16 @@ def add_setting_row(parent, label, default_val):
     ent.pack(side="right", fill="x", expand=True, ipady=4)
     return ent
 
-wpm_entry = add_setting_row(main_card, "Speed (WPM):", "120")
-accuracy_entry = add_setting_row(main_card, "Accuracy (1-100%):", "100")
-repeat_entry = add_setting_row(main_card, "Repeat Count:", "1")
+wpm_entry = add_setting_row(main_card, "Speed (WPM)", "120")
+accuracy_entry = add_setting_row(main_card, "Accuracy (1–100%)", "100")
+repeat_entry = add_setting_row(main_card, "Repeat count", "1")
 
 # Device Dropdown
 dev_row = tk.Frame(main_card, bg=COLORS["card_bg"])
 dev_row.pack(fill="x", padx=20, pady=4)
-tk.Label(dev_row, text="Simulation Mode:", bg=COLORS["card_bg"], fg=COLORS["fg_text"], font=FONTS["body"], width=18, anchor="w").pack(side="left")
+tk.Label(dev_row, text="Device", bg=COLORS["card_bg"], fg=COLORS["fg_text"], font=FONTS["body"], width=18, anchor="w").pack(side="left")
 device_var = tk.StringVar(value="computer")
 dev_menu = ttk.OptionMenu(dev_row, device_var, "computer", "computer", "phone")
-dev_menu.configure(style="TCombobox") # Using a clean style potentially
 dev_menu.pack(side="right", fill="x", expand=True)
 
 # Formatting Toggles
@@ -508,44 +452,30 @@ def create_toggle(parent, text, var):
                         font=FONTS["caption"], selectcolor=COLORS["card_bg"])
     cb.pack(side="left", padx=5)
 
-bold_var, italic_var, underline_var, loop_var, humanize_var = tk.BooleanVar(), tk.BooleanVar(), tk.BooleanVar(), tk.BooleanVar(), tk.BooleanVar()
-create_toggle(style_frame, "B", bold_var)
-create_toggle(style_frame, "I", italic_var)
-create_toggle(style_frame, "U", underline_var)
-create_toggle(style_frame, "🔁 Loop", loop_var)
+bold_var, italic_var, underline_var, loop_var = tk.BooleanVar(), tk.BooleanVar(), tk.BooleanVar(), tk.BooleanVar()
+create_toggle(style_frame, "Bold", bold_var)
+create_toggle(style_frame, "Italic", italic_var)
+create_toggle(style_frame, "Underline", underline_var)
+create_toggle(style_frame, "Loop", loop_var)
 
 # --- Action Layer ---
 footer = tk.Frame(root, bg=COLORS["window_bg"])
-footer.pack(fill="x", pady=20)
+footer.pack(fill="x", padx=16, pady=(0, 16))
+status_var = tk.StringVar(value="Ready")
+tk.Label(footer, textvariable=status_var, bg=COLORS["window_bg"], fg=COLORS["fg_secondary"],
+         font=FONTS["caption"]).pack(pady=8)
 
-start_btn = PremiumButton(footer, text="Start Auto Typing", command=start_typing, 
-                          bg=COLORS["success"], fg="white", font=FONTS["h2"], 
-                          hover_bg=COLORS["success_hover"], relief="flat", padx=50, pady=12)
-start_btn.pack()
+start_btn = PremiumButton(footer, text="Start typing", command=start_typing,
+                          bg=COLORS["accent"], fg="white", font=FONTS["h2"],
+                          hover_bg=COLORS["accent_hover"], relief="flat", pady=8)
+start_btn.pack(side="left", fill="x", expand=True, padx=(0, 6))
+stop_btn = PremiumButton(footer, text="Stop (Esc)", command=stop_typing,
+                         bg=COLORS["card_bg"], fg="#B91C1C", font=FONTS["h2"],
+                         hover_bg="#FEE2E2", relief="flat", pady=8)
+stop_btn.pack(side="left", fill="x", expand=True, padx=(6, 0))
 
-stop_btn = PremiumButton(footer, text="Stop Typing (ESC)", command=stop_typing, 
-                         bg=COLORS["danger"], fg="white", font=FONTS["caption"], 
-                         hover_bg=COLORS["danger_hover"], relief="flat", padx=20, pady=5)
-stop_btn.pack(pady=10)
-
-# The first element packed with side="bottom" goes to the very bottom
-# --- Links ---
-links_frame = tk.Frame(root, bg=COLORS["window_bg"])
-links_frame.pack(side="bottom", pady=(0, 20))
-
-github_link = tk.Label(links_frame, text="⭐ Visit my GitHub: github.com/Subhan-Haider", 
-                        bg=COLORS["window_bg"], fg=COLORS["accent"], font=FONTS["caption"], cursor="hand2")
-github_link.pack(pady=(5, 0))
-
-def _on_enter(e, widget): widget.config(fg=COLORS["accent_hover"])
-def _on_leave(e, widget): widget.config(fg=COLORS["accent"])
-
-github_link.bind("<Enter>", lambda e: _on_enter(e, github_link))
-github_link.bind("<Leave>", lambda e: _on_leave(e, github_link))
-github_link.bind("<Button-1>", lambda e: webbrowser.open("https://github.com/Subhan-Haider"))
-
-tk.Label(root, text="Ghost Features: Auto-Headings • Tables • Bullet Lists", 
-         bg=COLORS["window_bg"], fg=COLORS["fg_secondary"], font=FONTS["caption"]).pack(side="bottom", pady=5)
+root.update_idletasks()
+root.minsize(root.winfo_reqwidth(), root.winfo_reqheight())
 
 # --- Global Keyboard Listener (ESC to stop) ---
 def on_press(key):

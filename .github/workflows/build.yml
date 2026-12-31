@@ -107,9 +107,9 @@ jobs:
         uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: "AutoTyper Pro — Latest Build"
+          name: "AutoTyper Pro - Latest Build"
           body: |
-            ## ⌨️ AutoTyper Pro — Automatic Build
+            ## ⌨️ AutoTyper Pro - Automatic Build
 
             **Commit:** `${{ steps.sha.outputs.short }}` on `${{ github.ref_name }}`
             **Built:** ${{ github.event.head_commit.message }}

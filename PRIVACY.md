@@ -1,4 +1,4 @@
-# Privacy Policy — GhostType AutoTyper
+# Privacy Policy - GhostType AutoTyper
 
 **Last Updated:** March 19, 2026
 

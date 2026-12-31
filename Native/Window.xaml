@@ -1,0 +1,32 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Title="Ghost AutoTyper" Width="544" Height="496" MinHeight="436" MinWidth="520" Background="#F5F6FB" FontFamily="Segoe UI" FontSize="14" Foreground="#20243B" WindowStartupLocation="CenterScreen">
+<Window.Resources>
+<Style TargetType="Button">
+<Setter Property="Background" Value="#ECEEFA"/><Setter Property="Foreground" Value="#4147A2"/><Setter Property="Padding" Value="12,6"/><Setter Property="Cursor" Value="Hand"/>
+<Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button">
+<Border Background="{TemplateBinding Background}" CornerRadius="8" Padding="{TemplateBinding Padding}"><ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+<ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter Property="Opacity" Value=".82"/></Trigger><Trigger Property="IsEnabled" Value="False"><Setter Property="Opacity" Value=".48"/></Trigger></ControlTemplate.Triggers>
+</ControlTemplate></Setter.Value></Setter></Style>
+<Style TargetType="TextBox"><Setter Property="Padding" Value="9,6"/><Setter Property="BorderBrush" Value="#DCE0ED"/><Setter Property="FontSize" Value="16"/></Style>
+</Window.Resources>
+<Grid Margin="24,18">
+<Grid.RowDefinitions><RowDefinition/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/></Grid.RowDefinitions>
+<Border Grid.Row="0" Background="White" CornerRadius="13" BorderBrush="#DFE2EE" BorderThickness="1" Padding="14,10">
+<DockPanel>
+<DockPanel DockPanel.Dock="Top"><Button Name="Paste" Content="Paste" DockPanel.Dock="Right"/><Button Name="Clear" Content="Clear" Background="White" Foreground="#616984" DockPanel.Dock="Right"/><TextBlock Name="Status" Text="Ready" Foreground="#505773" DockPanel.Dock="Right" Margin="0,0,10,0" VerticalAlignment="Center"/><TextBlock Text="Text to type" VerticalAlignment="Center" FontWeight="SemiBold"/></DockPanel>
+<DockPanel DockPanel.Dock="Bottom">
+<Button Content="B" FontWeight="Bold" Command="EditingCommands.ToggleBold" CommandTarget="{Binding ElementName=Editor}"/>
+<Button Margin="4,0" Content="I" FontStyle="Italic" Command="EditingCommands.ToggleItalic" CommandTarget="{Binding ElementName=Editor}"/>
+<Button Command="EditingCommands.ToggleUnderline" CommandTarget="{Binding ElementName=Editor}"><TextBlock Text="U" TextDecorations="Underline"/></Button>
+<TextBlock Name="Count" Foreground="#656D86" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="12"/>
+</DockPanel>
+<RichTextBox Name="Editor" Margin="0,9" Padding="0" BorderThickness="0" FontSize="16" VerticalScrollBarVisibility="Auto"><FlowDocument PagePadding="0"><FlowDocument.Resources><Style TargetType="Paragraph"><Setter Property="Margin" Value="0"/></Style></FlowDocument.Resources><Paragraph/></FlowDocument></RichTextBox>
+</DockPanel></Border>
+<UniformGrid Name="Settings" Grid.Row="1" Columns="3" Margin="0,16,0,18">
+<StackPanel Margin="0,0,9,0"><TextBlock Text="Speed (WPM)" Margin="0,0,0,6"/><TextBox Name="Speed" Text="120"/></StackPanel>
+<StackPanel Margin="4,0,4,0"><TextBlock Text="Accuracy (%)" Margin="0,0,0,6"/><TextBox Name="Accuracy" Text="100"/></StackPanel>
+<StackPanel Margin="9,0,0,0"><DockPanel Margin="0,0,0,6"><TextBlock Text="Repeat"/><CheckBox Name="Loop" Content="Loop" HorizontalAlignment="Right"/></DockPanel><TextBox Name="Repeat" Text="1"/></StackPanel>
+</UniformGrid>
+<StackPanel Grid.Row="2"><Button Name="Start" Content="Start typing" FontWeight="SemiBold" FontSize="16" Background="#5146D8" Foreground="White" Height="46"/>
+<TextBlock Name="Hint" Text="Switch to your target within 3 seconds. Press Esc to stop." HorizontalAlignment="Center" Margin="0,9,0,0" Foreground="#606984" FontSize="12"/></StackPanel>
+</Grid></Window>
+

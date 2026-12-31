@@ -1,0 +1,25 @@
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="*" Name="Ghost AutoTyper" Language="1033" Version="2.1.0"
+           Manufacturer="Subhan_App" UpgradeCode="A2DD58A5-D9BC-45AC-A732-58A4077B05AD">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" Platform="x64"/>
+    <MajorUpgrade AllowSameVersionUpgrades="yes" DowngradeErrorMessage="A newer version of Ghost AutoTyper is installed."/>
+    <MediaTemplate EmbedCab="yes"/>
+    <Icon Id="Ghost.exe" SourceFile="Assets\Ghost-v2.ico"/>
+    <Property Id="ARPPRODUCTICON" Value="Ghost.exe"/>
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="ProgramMenuFolder"/>
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="INSTALLDIR" Name="Ghost AutoTyper">
+          <Component Id="GhostApp" Guid="D27E5D06-9343-4D2A-9E5D-91539221CE9A" Win64="yes">
+            <File Id="GhostExe" Source="Native\Ghost.exe"/>
+            <Shortcut Id="StartMenu" Directory="ProgramMenuFolder" Name="Ghost AutoTyper"
+                      Target="[#GhostExe]" WorkingDirectory="INSTALLDIR" Icon="Ghost.exe"/>
+            <RemoveFolder Id="AppFolder" On="uninstall"/>
+            <RegistryValue Root="HKCU" Key="Software\Subhan_App\Ghost AutoTyper" Name="Installed" Type="integer" Value="1" KeyPath="yes"/>
+          </Component>
+        </Directory>
+      </Directory>
+    </Directory>
+    <Feature Id="Main" Title="Ghost AutoTyper" Level="1"><ComponentRef Id="GhostApp"/></Feature>
+  </Product>
+</Wix>

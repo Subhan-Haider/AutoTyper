@@ -1,0 +1,8 @@
+01-editor.png
+Prepare and format text, then check the character count and estimated typing time.
+
+02-repeat.png
+Choose a typing speed and repeat count. The time estimate includes all three rounds.
+
+03-countdown.png
+Switch to the destination window during the three-second countdown. Press Esc to stop.
